@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="native/Taavod/Resources/Mascot/ShihTzu-Icon.png" width="112" alt="Taavod icon, a Shih Tzu">
+  <img src="native/Taavod/Resources/Mascot/ShihTzu-Icon.png" width="128" alt="Taavod icon, a Shih Tzu">
 </p>
 
 <h1 align="center">Taavod</h1>
@@ -9,11 +9,21 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/Swift_6-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6">
+  <img src="https://img.shields.io/badge/SwiftUI-0A84FF?style=for-the-badge&logo=swift&logoColor=white" alt="SwiftUI">
+  <img src="https://img.shields.io/badge/macOS_26+-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 26+">
+  <img src="https://img.shields.io/badge/Claude_API-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude API">
+  <img src="https://img.shields.io/github/v/release/Hezi777/taavod?style=for-the-badge&label=release" alt="Latest release">
+</p>
+
+<p align="center">
   <a href="https://github.com/Hezi777/taavod/releases/latest">Download</a> ·
   <a href="docs/SETUP.md">Setup</a> ·
   <a href="agent_docs/architecture.md">Architecture</a> ·
   <a href="docs/DESIGN.md">Design notes</a>
 </p>
+
+![A SQL exercise in Taavod with its results](docs/screenshots/practice.webp)
 
 Taavod puts BI study, coding practice, job tracking and interview practice in one window. Everything runs locally: your records stay in Application Support, your keys stay in Keychain, and the code you write runs on your Mac instead of a grading service.
 
@@ -25,6 +35,10 @@ Taavod puts BI study, coding practice, job tracking and interview practice in on
 - **Jobs.** Track roles by stage, add one by URL, search with Tavily, or follow a company's Greenhouse or Lever feed.
 - **Interviews and portfolio.** Timed practice, saved sessions, and projects with evidence files.
 - **Coach.** Chat with Anthropic or Groq models that know your screen, draft and selection. Its four tools can only read.
+
+| Learn | Coach |
+|---|---|
+| ![Learning paths in Taavod](docs/screenshots/learn.webp) | ![The Coach explaining an exercise](docs/screenshots/coach.webp) |
 
 ## Install
 
@@ -57,7 +71,14 @@ The network is used for three things: Coach messages, the optional job search, a
 
 ## Tech stack
 
-Swift 6, SwiftUI, AppKit, SwiftData, WebKit, PGlite, Pyodide, XcodeGen, Swift Testing.
+| Layer | Technology |
+|---|---|
+| App | Swift 6, SwiftUI, AppKit |
+| Storage | SwiftData, with keys in Keychain |
+| Exercises | WebKit workers, PGlite (Postgres in WebAssembly), Pyodide |
+| Coach | Anthropic or Groq, streamed. Optional Tavily search |
+| Build | XcodeGen, `xcodebuild` |
+| Testing | Swift Testing |
 
 ## Project structure
 
